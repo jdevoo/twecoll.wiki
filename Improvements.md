@@ -1,1 +1,0 @@
-The script is still monolithic and deserves to be broken up into pieces. I am currently working on that. The oauth part can be re-used across multiple social networks. A LinkedIn addition would show how this can be done. I stick to the command-line approach and use Twisted Matrix as example to package the overall source files.
