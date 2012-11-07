@@ -27,7 +27,7 @@ As a comparison, I downloaded the data of my [@jdevoo](http://twitter.com/jdevoo
 ### Data Analysis
 The picture above shows all my friends on Twitter, i.e. people I follow. Each node is represented as a triangle. It points up if that particular friend has more followers than friends, otherwise the triangle points down. Black triangles represent nodes skipped by Twecoll. This can occur if they have more than the  5000 friends (configurable) or if the account private.
 
-Edges between any two friends are directed (A->B A follows B) and their width is proportional to the average number of tweets per day sent by the friend's friend (target) since that particular friend joined Twitter.
+Edges between any two friends are directed (A->B A follows B) and their width is proportional to the average number of tweets per day sent by the target (B or friend's friend) since they joined Twitter.
 
 Finally, Twecoll uses igraph to apply igraph's InfoMap community detection algorithm (Rosvall and Bergstrom) and colors the friends accordingly. An edge A->B is colored according to the membership of B, the friend they follow.
 
@@ -49,10 +49,10 @@ I then round the lowest value for my select statement to find those friends with
 
 `In [4]: [v['label'] for v in g.vs.select(_betweenness_ge=2000)]`
 
-`Out[5]: ['sinanaral', 'openworld', 'jhagel', 'epaulos', 'cosm', 'gfriend', 'trecedejunio', 'zephoria', 'phisab', 'postscapes']`
+`Out[4]: ['sinanaral', 'openworld', 'jhagel', 'epaulos', 'cosm', 'gfriend', 'trecedejunio', 'zephoria', 'phisab', 'postscapes']`
 
 ### Interpretation
-Based on the top indegree friends I follow (Out[2]) and the list of high betweenness friends (Out[5]) I will most likely unfollow @timberners_lee and trust my 30+ friends who follow him already to retweet his statuses. I will keep @zephoria and @cosm for now as I enjoy reading their tweets even though more than 30 friends already follow them.
+Based on the top indegree friends I follow (Out[2]) and the list of high betweenness friends (Out[4]) I will most likely unfollow @timberners_lee and trust my 30+ friends who follow him already to retweet his statuses. I will keep @zephoria and @cosm for now as I enjoy reading their tweets even though more than 30 friends already follow them.
 
 The graph can be generated with transparent (hidden) edges.
 
