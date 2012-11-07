@@ -29,7 +29,7 @@ The picture above shows all my friends on Twitter, i.e. people I follow. Each no
 
 Edges between any two friends are directed (A->B A follows B) and their width is proportional to the average number of tweets per day sent by the friend's friend (target) since that particular friend joined Twitter.
 
-Finally, Twecoll uses igraph to apply a community detection algorithm and colors the friends accordingly. An edge A->B is colored according to the membership of B, the friend they follow.
+Finally, Twecoll uses igraph to apply igraph's InfoMap community detection algorithm (Rosvall and Bergstrom) and colors the friends accordingly. An edge A->B is colored according to the membership of B, the friend they follow.
 
 Twecoll generates a .gml file which can be processed by igraph directly. In the example below I open the file and store it in g. I ask myself then how many of my friends have an indegree greater or equal to 30 using the select capability provided by igraph.
 
@@ -66,6 +66,9 @@ Another interesting observation comes from the origin side of the edge between t
 
 ![jdevoo.png](http://farm8.staticflickr.com/7250/8163536383_5c961733eb_d.jpg)
 
-Notice how @UCLnoisemapping follows (outbound edges) 3 other of my friends in two different communities (orange and purple). This reflects the fact this particular vertex sits across two interests namely Smart Cities / UbiComp and Citizen Science.
+Notice how @UCLnoisemapping follows (outbound edges) 3 other of my friends in two different communities (orange and purple). This reflects the fact this particular vertex sits across two domains namely Smart Cities / UbiComp and Citizen Science. The domains are identified through InfoMap. InfoMap takes advantage of the weights on vertices and edges in a connected graph. Twecoll assigns a rank to each edge corresponding to the order in which A befriended B. Recent friendships have higher weight as they correspond to recent interests. Vertices are weighted according to the number of times a user was listed by others on Twitter. Lists are often used by Twitter users to categorize experts in a given domain. It also allows a user not to grow its friendship count while having quick access to certain domain experts.
 
-Finally, you will have noticed how some friends are colored in gray. That indicates they are not part of the giant (largest) component isolated by igraph. The components vary according to the mode used. By default Twecoll searches out the largest strongly connected components in which all the vertex pairs must be reachable from each other (i.e. vertex A must be reachable from B and vice versa). If **edgelist** is invoked with the --weak switch, it can happen that vertex A is reachable from B but B is not reachable from A. Members which are not part of the giant component can be very interesting. They do not belong to any of my current domains of interest and some of them provide me with great off-the-wall news from the Twittersphere.
+You may have noticed how some friends are colored in gray. That indicates they are not part of the giant (largest) component isolated by igraph. This is required for the use of InfoMap. The composition of the giant component varies according to the mode used. By default Twecoll searches out strongly connected components in which all the vertex pairs must be reachable from each other (i.e. vertex A must be reachable from B and vice versa). If **edgelist** is invoked with the --weak switch, it can happen that vertex A is reachable from B but B is not reachable from A. Members which are not part of the giant component can be very interesting and deserve careful examination. They do not belong to any of my current domains of interest and can become pathways to serendipitous learning.
+
+***
+Multilevel compression of random walks on networks reveals hierarchical organization in large integrated systems, M. Rosvall, C. T. Bergstrom, [arXiv:1010.0431](http://arxiv.org/abs/1010.0431)
