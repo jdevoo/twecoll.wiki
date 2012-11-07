@@ -29,13 +29,7 @@ The picture above shows all my friends on Twitter, i.e. people I follow. Each no
 
 Edges between any two friends are directed (A->B A follows B) and their width is proportional to the average number of tweets per day sent by the friend's friend (target) since that particular friend joined Twitter.
 
-Finally, Twecoll uses igraph to apply a community detection algorithm and colors the friends accordingly. An edge A->B is colored according to the membership of B, the friend they follow. The graph can be generated with transparent (hidden) edges.
-
-`$ twecoll edgelist -t -l kk jdevoo`
-
-![jdevoo.png](http://farm8.staticflickr.com/7116/8163414066_b6efd7d0db_b_d.jpg)
-
-The incident arrows of edges still show creating a _halo_ effect around my friends. The color of the arrow corresponds to the membership of the vertex it points to (i.e. follows).
+Finally, Twecoll uses igraph to apply a community detection algorithm and colors the friends accordingly. An edge A->B is colored according to the membership of B, the friend they follow.
 
 Twecoll generates a .gml file which can be processed by igraph directly. In the example below I open the file and store it in g. I ask myself then how many of my friends have an indegree greater or equal to 30 using the select capability provided by igraph.
 
@@ -55,7 +49,23 @@ I then round the lowest value for my select statement to find those friends with
 
 `In [4]: [v['label'] for v in g.vs.select(_betweenness_ge=2000)]`
 
-`Out[45]: ['sinanaral', 'openworld', 'jhagel', 'epaulos', 'cosm', 'gfriend', 'trecedejunio', 'zephoria', 'phisab', 'postscapes']`
+`Out[5]: ['sinanaral', 'openworld', 'jhagel', 'epaulos', 'cosm', 'gfriend', 'trecedejunio', 'zephoria', 'phisab', 'postscapes']`
 
 ### Interpretation
+Based on the top indegree friends I follow (Out[2]) and the list of high betweenness friends (Out[5]) I will most likely unfollow @timberners_lee and trust my 30+ friends who follow him already to retweet his statuses. I will keep @zephoria and @cosm for now as I enjoy reading their tweets even though more than 30 friends already follow them.
 
+The graph can be generated with transparent (hidden) edges.
+
+`$ twecoll edgelist -t -l kk jdevoo`
+
+![jdevoo.png](http://farm8.staticflickr.com/7116/8163414066_b6efd7d0db_b_d.jpg)
+
+The incident arrows of edges still show creating a _halo_ effect around my friends. The color of the arrow corresponds to the membership of the vertex it points to (i.e. follows). As expected, high indegree vertices show a full halo effect with many inbound arrows. The effect also shows which friends are slowly but surely completing their halo. They indicate I am following more and more friends in that domain and might consider balancing out to avoid potential echo effects.
+
+Another interesting observation comes from the origin side of the edge between two given friends. The picture below shows a portion of the graph with the edges visible.
+
+![jdevoo.png](http://farm8.staticflickr.com/7250/8163536383_5c961733eb_d.jpg)
+
+Notice how @UCLnoisemapping follows (outbound edges) 3 other of my friends in two different communities (orange and purple). This reflects the fact this particular vertex sits across two interests namely Smart Cities / UbiComp and Citizen Science.
+
+Finally, you will have noticed how some friends are colored in gray. That indicates they are not part of the giant (largest) component isolated by igraph. The components vary according to the mode used. By default Twecoll searches out the largest strongly connected components in which all the vertex pairs must be reachable from each other (i.e. vertex A must be reachable from B and vice versa). If **edgelist** is invoked with the --weak switch, it can happen that vertex A is reachable from B but B is not reachable from A. Members which are not part of the giant component can be very interesting. They do not belong to any of my current domains of interest and some of them provide me with great off-the-wall news from the Twittersphere.
