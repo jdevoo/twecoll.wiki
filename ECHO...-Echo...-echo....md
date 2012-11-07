@@ -14,11 +14,11 @@ Twecoll is a Twitter data collection tool initially created to backup my tweets 
 
 `$ twecoll edgelist -w -l circle oazanon`
 
-Oscar's network is still in early stages of development and is shown below. Edges indicated which of his friends are following each other.
+Oscar's network is still in early stages of development and is shown below. Edges indicated which of his friends are following each other. The gml file is available [here](https://github.com/downloads/jdevoo/twecoll/oazanon.gml).
 
 ![oazanon.png](http://farm8.staticflickr.com/7130/8163413894_2c549892a5_d.jpg)
 
-As a comparison, I downloaded the data of my [@jdevoo](http://twitter.com/jdevoo) network using the same two steps, **init** followed by **fetch**. For the representation of my graph, I used Kamada-Kawai as layout method.
+As a comparison, I downloaded the data of my [@jdevoo](http://twitter.com/jdevoo) network using the same two steps, **init** followed by **fetch**. For the representation of my graph, I used Kamada-Kawai as layout method. The gml file is available [here](https://github.com/downloads/jdevoo/twecoll/jdevoo.gml).
 
 `$ twecoll edgelist -l kk jdevoo`
 
