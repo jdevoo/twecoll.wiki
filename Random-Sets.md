@@ -56,17 +56,19 @@ In order to process the file with twecoll, we proceed in two steps: first build 
 
 Note I omit the .twt extension. followed by
 
-   $ twecoll fetch brabandere
+    $ twecoll fetch brabandere
 
 If you notice too many skipped handles, you can always re-run fetch passing a higher count like so
 
-   $ twecoll -c 50000 brabandere
+    $ twecoll -c 50000 brabandere
 
 Now we have generated the brabandere.dat file and a set of .f files in the fdat directory. We can now proceed to generating the GML file.
 
-   $ twecoll edgelist brabandere
+    $ twecoll edgelist -s brabandere
 
-This will generate brabandere.gml which can be processed with Gephi for example. It will also output basic stats as well as generate a simple visualization provided igraph is installed.
+This will generate `brabandere.gml` which can be processed with Gephi for example. It will also output basic stats as well as generate a simple visualization provided igraph is installed.
 
 # Process the result
+I ran the edgelist command with the -s switch which requests to identify strongly connected components. Omitting this will yield a graph with many colored nodes weakly inter-connected.
 
+![edgelist](https://farm8.staticflickr.com/7564/16236208312_dd9ea206fc_d.jpg)
