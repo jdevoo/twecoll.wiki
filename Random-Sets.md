@@ -47,9 +47,26 @@ Twecoll is able to fetch tweets from a handle or for a search query. It stores t
     @ebay
     @abercrombie
 
-In my case, I put one handle per line but a .twt file can contain handles in any structure really. This will is handy when you insert handles in your notes and save the file as .twt for processing with twecoll.
+In my case, I put one handle per line but a .twt file can contain handles in any structure really. This will is handy when you insert handles in your notes and save the file as `brabandere.twt` for processing with twecoll.
 
 # Process the file
+In order to process the file with twecoll, we proceed in two steps: first build the .dat file and fetch the second-degree relations using fetch as follows.
 
+    $ twecoll init -q babandere
+
+Note I omit the .twt extension. followed by
+
+   $ twecoll fetch brabandere
+
+If you notice too many skipped handles, you can always re-run fetch passing a higher count like so
+
+   $ twecoll -c 50000 brabandere
+
+Now we have generated the brabandere.dat file and a set of .f files in the fdat directory. We can now proceed to generating the GML file.
+
+   $ twecoll edgelist brabandere
+
+This will generate brabandere.gml which can be processed with Gephi for example. It will also output basic stats as well as generate a simple visualization provided igraph is installed.
 
 # Process the result
+
