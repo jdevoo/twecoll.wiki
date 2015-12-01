@@ -23,19 +23,7 @@ First, let's retrieve the data.
 
 Now, we can generate the combined GML file of handles from oazanon and lemanamana as follows.
 
-`$ twecoll edgelist oazanon lemanamana
-Missing data for OpenJawTech
-Missing data for Datalex
-Missing data for ABEEWAY
-Missing data for solarimpulse
-GML file created.
-Shapes mapping: ['oazanon', 'lemanamana'] -> ['box', 'circle']
-24 Handles
-29 Follow Relationships
-Avg Shortest Path = 2.466667
-In-Degree Distribution mean = 1.208333, sd = 1.382473
-Clustering Coefficient = 0.327273
-Degree Assortativity = -0.384257
-Cluster Modularity = 0.000000
-Fraction Handles in Giant Component = 70.83%
-Done.`
+`$ twecoll edgelist oazanon lemanamana`
+
+Twecoll recognizes that multiple handles are passed to edgelist. In that case, shapes are assigned to each handle instead of the usual up and down triangles. If edgelist is called with the strong ties switch (-s), community coloring is preserved, otherwise a unique color is assigned to each handle. The GML file captures the source .dat file for each node.
+
