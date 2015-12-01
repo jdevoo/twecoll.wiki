@@ -13,6 +13,9 @@ Twecoll supports mixing multiple sets of handles. The following example shows ho
 
 First, let's retrieve the data.
 `twecoll init oazanon`
+
 `twecoll fetch -c 20000 oazanon`
+
 `twecoll init lemanamana`
+
 `twecoll fetch -c 20000 lemanamana`
