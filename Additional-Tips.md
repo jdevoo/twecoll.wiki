@@ -29,4 +29,4 @@ Twecoll recognizes that multiple handles are passed to edgelist. In that case, s
 
 ![](https://farm1.staticflickr.com/697/22819479903_6a3e9a6258_z_d.jpg)
 
-In the previous diagram, yellow circles represent the second handle (lemanamana's) and red squares the first handle (oazanon's).
+In the resulting diagram, yellow circles represent the second handle (lemanamana's) and red squares the first handle (oazanon's). Black round circles are used for handles of lemanamana which exceeded the fetch count (> 20000 friends).
