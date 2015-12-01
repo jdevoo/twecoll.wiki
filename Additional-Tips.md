@@ -25,7 +25,7 @@ Now, we can generate the combined GML file of handles from oazanon and lemanaman
 
 `$ twecoll edgelist oazanon lemanamana`
 
-Twecoll recognizes that multiple handles are passed to edgelist. In that case, shapes are assigned to each handle instead of the usual up and down triangles. If edgelist is called with the strong ties switch (-s), community coloring is preserved, otherwise a unique color is assigned to each handle. The GML file captures the source .dat file for each node.
+Twecoll recognizes that multiple handles are passed to edgelist. In that case, shapes are assigned to each handle instead of the usual up and down triangles. If edgelist is called with the strong ties switch (-s), community coloring is preserved, otherwise a unique color is assigned to each handle and edges remain grey. The GML file captures the source .dat file for each node.
 
 ![](https://farm1.staticflickr.com/697/22819479903_6a3e9a6258_z_d.jpg)
 
