@@ -12,7 +12,7 @@ For example, the snippet below samples 100 handles from a large .dat file collec
 Twecoll supports mixing multiple sets of handles. The following example shows how to visualize the overlap between two handles oazanon and lemanamana.
 
 First, let's retrieve the data.
-```twecoll init oazanon
-twecoll fetch -c 20000 oazanon
-twecoll init lemanamana
-twecoll fetch -c 20000 lemanamana```
+`twecoll init oazanon`
+`twecoll fetch -c 20000 oazanon`
+`twecoll init lemanamana`
+`twecoll fetch -c 20000 lemanamana`
