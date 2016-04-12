@@ -30,3 +30,18 @@ Twecoll recognizes that multiple handles are passed to edgelist. In that case, s
 ![](https://farm1.staticflickr.com/697/22819479903_6a3e9a6258_z_d.jpg)
 
 In the resulting diagram, yellow circles represent the second handle (lemanamana's) and red squares the first handle (oazanon's). Black round circles are used for handles of lemanamana which exceeded the fetch count (> 20000 friends).
+
+# Diff'ing Sets
+I saved some handles on urban intelligence in a list and noticed a similar "smart cities" list from someone I follow, namely @dr_rick. How can I find out the list of handles which I have that @dr_rick doesn't have?
+
+First, let's retrieve the data.
+
+`$ twecoll init -m smart-cities dr_rick`
+
+`$ twecoll init -m urbanintel jdevoo`
+
+Now, let's use AWK to find out the answer to the question above.
+
+`awk -F ',' 'NR==FNR {m[$1]++; next} !m[$1]' dr_rick.dat jdevoo.dat`
+
+This tells AWK to use comma as field separator and build a hashmap from the identifiers found in the first file (dr_rick.dat). The value in the count will not be used. The final step is to print out lines for which the identifier $1 in the second file is not found in the map.
