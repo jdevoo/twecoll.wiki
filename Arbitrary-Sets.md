@@ -52,7 +52,7 @@ In my case, I put one handle per line but a .twt file can contain handles in any
 # Process the file
 In order to process the file with twecoll, we proceed in two steps: first build the .dat file and fetch the second-degree relations using fetch as follows.
 
-    $ twecoll init -q babandere
+    $ twecoll init -q brabandere
 
 Note I omit the .twt extension. followed by
 
