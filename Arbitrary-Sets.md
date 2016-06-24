@@ -68,7 +68,7 @@ Now we have generated the brabandere.dat file and a set of .f files in the fdat 
 
 This will generate `brabandere.gml` which can be processed with Gephi for example. It will also output basic stats as well as generate a simple visualization provided igraph is installed.
 
-# Process the result
+# Visualize the result
 I ran the edgelist command with the -s switch which requests to identify strongly connected components. Omitting this will yield a graph with many colored nodes weakly inter-connected.
 
 ![edgelist](https://farm8.staticflickr.com/7564/16236208312_dd9ea206fc_d.jpg)
