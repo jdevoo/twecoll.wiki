@@ -4,6 +4,8 @@ This page collects some additional twecoll examples and handy data processing ti
 # Using Init Queries
 Twecoll can collect tweets against a hashtag or some string using the query option as follows.
 
+`$ twecoll tweets -q "#somehashtag"`
+
 `$ twecoll init -q "#somehashtag"`
 
 That will generate the DAT file to run the second fetch step. But it is also possible to query arbitrary handles by passing a file you create with your favorite editor. See the [Arbitrary Sets](https://github.com/jdevoo/twecoll/wiki/Arbitrary-Sets) page. There, I create a file with arbitrary selected handles to explore how a set of given organizations connect with each other.
